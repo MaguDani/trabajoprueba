@@ -1,0 +1,928 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>María Bernaldo de Quirós (1898–1983) | 8M</title>
+
+  <style>
+    :root{
+      --text: rgba(245,247,255,.92);
+      --muted: rgba(245,247,255,.70);
+
+      --neon:#b100ff;
+      --neon2:#ff4dff;
+
+      --shadow: 0 20px 60px rgba(0,0,0,.45);
+      --radius: 20px;
+    }
+
+    *{ box-sizing:border-box; }
+    html,body{ height:100%; }
+
+    /* Fondo con tu imagen "cielo.jpg" */
+    body{
+      margin:0;
+      font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Arial, "Noto Sans", "Liberation Sans", sans-serif;
+      color: var(--text);
+      overflow-x:hidden;
+      background: url("cielo.jpg") center/cover fixed no-repeat;
+    }
+
+    /* capa morado LED encima del cielo para que combine */
+    body::before{
+      content:"";
+      position: fixed;
+      inset:0;
+      z-index:-4;
+      background:
+        radial-gradient(1200px 700px at 20% 10%, rgba(177,0,255,.18), transparent 55%),
+        radial-gradient(900px 600px at 80% 30%, rgba(255,77,255,.12), transparent 60%),
+        linear-gradient(180deg, rgba(5,8,18,.55), rgba(5,8,18,.70));
+      pointer-events:none;
+    }
+
+    /* SKY layer (solo para avionetas y detalles) */
+    .sky{
+      position: fixed;
+      inset: 0;
+      z-index: -3;
+      overflow:hidden;
+    }
+
+    /* estrellitas suaves (opcional) */
+    .stars{
+      position:absolute;
+      inset:0;
+      background-image:
+        radial-gradient(1px 1px at 10% 20%, rgba(255,255,255,.18) 50%, transparent 52%),
+        radial-gradient(1px 1px at 30% 60%, rgba(255,255,255,.14) 50%, transparent 52%),
+        radial-gradient(1px 1px at 55% 30%, rgba(255,255,255,.10) 50%, transparent 52%),
+        radial-gradient(1px 1px at 75% 70%, rgba(255,255,255,.12) 50%, transparent 52%),
+        radial-gradient(1px 1px at 90% 40%, rgba(255,255,255,.10) 50%, transparent 52%);
+      opacity:.20;
+      filter: blur(.2px);
+      animation: twinkle 6s ease-in-out infinite;
+    }
+    @keyframes twinkle{
+      0%,100%{ opacity:.16; }
+      50%{ opacity:.26; }
+    }
+
+    /* ====== AVIONETAS DE FONDO (SIN FONDO) DERECHA -> IZQUIERDA ====== */
+    .planes{
+      position:absolute;
+      inset:0;
+      z-index:-2;
+      pointer-events:none;
+    }
+
+    .plane{
+      position:absolute;
+      left: 120%;
+      width: clamp(70px, 10vw, 140px);
+      opacity:.85;
+      filter:
+        drop-shadow(0 0 10px rgba(177,0,255,.25))
+        drop-shadow(0 0 24px rgba(177,0,255,.12));
+      transform: translate3d(0,0,0);
+    }
+
+    .plane img{
+      width:100%;
+      height:auto;
+      display:block;
+    }
+
+    .p1{ top: 10%; animation: flyRTL 18s linear infinite; }
+    .p2{ top: 22%; animation: flyRTL 26s linear infinite; opacity:.60; transform: scale(.85); }
+    .p3{ top: 35%; animation: flyRTL 22s linear infinite; opacity:.78; transform: scale(1.05); }
+    .p4{ top: 55%; animation: flyRTL 30s linear infinite; opacity:.55; transform: scale(.75); }
+    .p5{ top: 72%; animation: flyRTL 20s linear infinite; opacity:.70; transform: scale(.90); }
+
+    @keyframes flyRTL{
+      0%   { left: 120%; transform: translateY(0px) rotate(1deg); }
+      20%  { transform: translateY(-6px) rotate(0deg); }
+      40%  { transform: translateY(4px) rotate(-1deg); }
+      60%  { transform: translateY(-5px) rotate(0deg); }
+      80%  { transform: translateY(3px) rotate(1deg); }
+      100% { left: -25%; transform: translateY(0px) rotate(0deg); }
+    }
+
+    .p2{ animation-delay:-8s; }
+    .p3{ animation-delay:-14s; }
+    .p4{ animation-delay:-3s; }
+    .p5{ animation-delay:-11s; }
+
+    /* HEADER */
+    header{
+      position: sticky;
+      top:0;
+      z-index:10;
+      backdrop-filter: blur(10px);
+      background: linear-gradient(180deg, rgba(6,10,22,.75), rgba(6,10,22,.35));
+      border-bottom: 1px solid rgba(177,0,255,.20);
+    }
+    .topbar{
+      width:min(1100px, calc(100% - 40px));
+      margin:0 auto;
+      padding:14px 0;
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:14px;
+    }
+    .brand strong{
+      display:block;
+      font-size:14px;
+      letter-spacing:.16em;
+      text-transform:uppercase;
+      color: rgba(245,247,255,.85);
+      line-height:1.1;
+    }
+    .brand span{
+      display:block;
+      font-size:12px;
+      color: var(--muted);
+      margin-top:2px;
+    }
+
+    .navbtns{
+      display:flex;
+      gap:10px;
+      flex-wrap:wrap;
+      justify-content:flex-end;
+    }
+
+    .btn{
+      appearance:none;
+      border:none;
+      cursor:pointer;
+      color: rgba(245,247,255,.90);
+      font-size:13px;
+      padding: 10px 14px;
+      border-radius: 999px;
+      border: 1px solid rgba(177,0,255,.28);
+      background: rgba(10,16,34,.35);
+      transition: transform .15s ease, box-shadow .15s ease, border-color .15s ease;
+    }
+    .btn:hover{
+      transform: translateY(-1px);
+      border-color: rgba(177,0,255,.55);
+      box-shadow: 0 0 18px rgba(177,0,255,.20);
+    }
+    .btn.primary{
+      background: rgba(177,0,255,.18);
+      border-color: rgba(177,0,255,.45);
+      box-shadow: 0 0 26px rgba(177,0,255,.16);
+    }
+
+    /* PAGES */
+    main{
+      width:min(1100px, calc(100% - 40px));
+      margin:0 auto;
+      padding: 26px 0 70px;
+    }
+    .page{ display:none; animation: fadeIn .22s ease; }
+    .page.active{ display:block; }
+    @keyframes fadeIn{
+      from{ opacity:0; transform: translateY(6px); }
+      to{ opacity:1; transform: translateY(0); }
+    }
+
+    /* PANELS */
+    .panel{
+      padding: 26px;
+      border-radius: 20px;
+      background: linear-gradient(135deg, rgba(12,18,44,.72), rgba(10,16,34,.35));
+      border: 1px solid rgba(177,0,255,.28);
+      box-shadow: 0 20px 60px rgba(0,0,0,.45);
+      position: relative;
+      overflow:hidden;
+    }
+    .panel::after{
+      content:"";
+      position:absolute;
+      inset:-2px;
+      background: radial-gradient(520px 220px at 18% 20%, rgba(177,0,255,.24), transparent 55%),
+                  radial-gradient(420px 240px at 85% 40%, rgba(255,77,255,.14), transparent 60%);
+      filter: blur(18px);
+      opacity:.65;
+      pointer-events:none;
+    }
+    .panel > *{ position:relative; z-index:1; }
+
+    h1{
+      margin:0;
+      font-size: clamp(28px, 4vw, 44px);
+      line-height:1.05;
+      letter-spacing:-.02em;
+      text-shadow: 0 0 22px rgba(177,0,255,.22);
+    }
+    .subtitle{
+      margin: 12px 0 0;
+      color: var(--muted);
+      font-size: 15px;
+      line-height: 1.6;
+      max-width: 80ch;
+    }
+
+    .section{
+      margin-top: 18px;
+      padding: 22px;
+      border-radius: 20px;
+      background: linear-gradient(180deg, rgba(12,18,44,.60), rgba(10,16,34,.28));
+      border: 1px solid rgba(177,0,255,.22);
+      box-shadow: 0 10px 40px rgba(0,0,0,.35);
+      position: relative;
+      overflow:hidden;
+    }
+    .section::before{
+      content:"";
+      position:absolute;
+      inset:-2px;
+      background: radial-gradient(450px 180px at 15% 10%, rgba(177,0,255,.18), transparent 55%);
+      filter: blur(18px);
+      opacity:.55;
+      pointer-events:none;
+    }
+    .section > *{ position:relative; z-index:1; }
+
+    .section h2{
+      margin:0 0 8px;
+      font-size: 20px;
+      display:flex;
+      align-items:center;
+      gap:10px;
+    }
+    .bar{
+      width: 12px; height: 12px;
+      border-radius: 4px;
+      background: rgba(177,0,255,.75);
+      box-shadow: 0 0 18px rgba(177,0,255,.35);
+    }
+    .section p{
+      margin: 10px 0;
+      color: rgba(245,247,255,.82);
+      line-height: 1.7;
+      font-size: 15px;
+    }
+
+    /* HOME CARDS */
+    .cards{
+      margin-top: 18px;
+      display:grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+    }
+    .card{
+      padding: 18px;
+      border-radius: 18px;
+      background: rgba(8,12,28,.40);
+      border: 1px solid rgba(177,0,255,.25);
+      box-shadow: 0 12px 34px rgba(0,0,0,.25);
+      position: relative;
+      overflow:hidden;
+    }
+    .card::before{
+      content:"";
+      position:absolute;
+      inset:-2px;
+      background: radial-gradient(360px 160px at 20% 20%, rgba(177,0,255,.18), transparent 55%);
+      filter: blur(18px);
+      opacity:.6;
+      pointer-events:none;
+    }
+    .card > *{ position:relative; z-index:1; }
+    .card h3{ margin:0 0 6px; font-size: 18px; }
+    .card p{ margin:0 0 14px; color: var(--muted); line-height:1.6; font-size: 14px; }
+    .card .btn{ width:100%; display:inline-flex; justify-content:center; }
+
+    /* BIG PHOTOS */
+    .gallery{
+      display:grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+      margin-top: 14px;
+    }
+    figure{
+      margin:0;
+      border-radius: 18px;
+      overflow:hidden;
+      border: 1px solid rgba(177,0,255,.30);
+      background: rgba(0,0,0,.15);
+      box-shadow: 0 12px 34px rgba(0,0,0,.30);
+    }
+    figure img{
+      width:100%;
+      height: 340px;
+      object-fit: cover;
+      display:block;
+      filter: contrast(1.05) brightness(1.02);
+      transition: transform .25s ease;
+    }
+    figure:hover img{ transform: scale(1.04); }
+    figcaption{
+      padding: 12px 12px 14px;
+      font-size: 12px;
+      color: rgba(245,247,255,.75);
+      background: linear-gradient(180deg, rgba(10,16,34,.10), rgba(10,16,34,.60));
+      border-top: 1px solid rgba(177,0,255,.20);
+    }
+
+    .backrow{
+      margin-top: 12px;
+      display:flex;
+      gap:10px;
+      flex-wrap: wrap;
+    }
+
+    footer{
+      margin-top: 18px;
+      padding: 18px;
+      border-radius: 20px;
+      background: rgba(6,10,22,.55);
+      border: 1px solid rgba(177,0,255,.18);
+      color: rgba(245,247,255,.70);
+      font-size: 13px;
+    }
+
+    /* ===== MINI JUEGO ===== */
+    .game-wrap{ margin-top: 12px; position: relative; }
+    #game{
+      width: 100%;
+      height: auto;
+      border-radius: 18px;
+      border: 1px solid rgba(177,0,255,.30);
+      background: linear-gradient(180deg, rgba(10,18,40,.30), rgba(8,12,28,.55));
+      box-shadow: 0 14px 36px rgba(0,0,0,.35);
+      display:block;
+    }
+    .hud{
+      position:absolute;
+      top: 12px;
+      right: 12px;
+      z-index: 3;
+      width: 190px;
+      padding: 10px 10px 9px;
+      border-radius: 14px;
+      background: rgba(6,10,22,.55);
+      border: 1px solid rgba(177,0,255,.28);
+      backdrop-filter: blur(8px);
+      box-shadow: 0 12px 26px rgba(0,0,0,.28);
+    }
+    .hud-title{
+      font-size: 11px;
+      letter-spacing: .14em;
+      text-transform: uppercase;
+      color: rgba(245,247,255,.80);
+      margin-bottom: 6px;
+    }
+    .hp-outer{
+      height: 12px;
+      border-radius: 999px;
+      border: 1px solid rgba(177,0,255,.30);
+      background: rgba(255,255,255,.06);
+      overflow:hidden;
+    }
+    .hp-inner{
+      height: 100%;
+      width: 100%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, rgba(255,77,255,.95), rgba(177,0,255,.95));
+      box-shadow: 0 0 18px rgba(177,0,255,.18);
+      transition: width .12s linear;
+    }
+    .hud-small{
+      margin-top: 8px;
+      font-size: 12px;
+      color: rgba(245,247,255,.80);
+      line-height: 1.35;
+    }
+    .game-actions{
+      margin-top: 12px;
+      display:flex;
+      gap: 10px;
+      flex-wrap:wrap;
+    }
+
+    @media (max-width: 980px){
+      .cards{ grid-template-columns: 1fr; }
+      .gallery{ grid-template-columns: 1fr; }
+      figure img{ height: 420px; }
+    }
+    @media (prefers-reduced-motion: reduce){
+      .plane, .stars{ animation:none !important; }
+      figure img{ transition:none; }
+      .btn{ transition:none; }
+      .page{ animation:none; }
+      .hp-inner{ transition:none; }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="sky" aria-hidden="true">
+    <div class="stars"></div>
+
+    <div class="planes">
+      <div class="plane p1" aria-hidden="true"><img src="avioneta_sin_fondo_v2.png" alt=""></div>
+      <div class="plane p2" aria-hidden="true"><img src="avioneta_sin_fondo_v2.png" alt=""></div>
+      <div class="plane p3" aria-hidden="true"><img src="avioneta_sin_fondo_v2.png" alt=""></div>
+      <div class="plane p4" aria-hidden="true"><img src="avioneta_sin_fondo_v2.png" alt=""></div>
+      <div class="plane p5" aria-hidden="true"><img src="avioneta_sin_fondo_v2.png" alt=""></div>
+    </div>
+  </div>
+
+  <header>
+    <div class="topbar">
+      <div class="brand">
+        <strong>8M · Historia (1808–1936)</strong>
+        <span>María Bernaldo de Quirós · Pionera de la aviación</span>
+      </div>
+
+      <div class="navbtns">
+        <button class="btn" data-go="home">Inicio</button>
+        <button class="btn" data-go="bio">Biografía</button>
+        <button class="btn" data-go="contexto">Contexto</button>
+        <button class="btn" data-go="impacto">Aportación</button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- HOME -->
+    <section class="page active" id="page-home">
+      <div class="panel">
+        <h1>María Bernaldo de Quirós <span style="color: rgba(177,0,255,.95)">(1898–1983)</span></h1>
+        <p class="subtitle">
+          Primera mujer española en obtener el <strong>título oficial de piloto de avión</strong>.
+          Elige una categoría para ver el contenido en una “página” separada.
+        </p>
+
+        <div class="cards">
+          <article class="card">
+            <h3>Biografía</h3>
+            <p>Su vida, los momentos clave y cómo llegó a convertirse en la primera mujer piloto con título oficial en España.</p>
+            <button class="btn primary" data-go="bio">Entrar a Biografía</button>
+          </article>
+
+          <article class="card">
+            <h3>Contexto histórico</h3>
+            <p>España en los años 20–30: dictadura, modernidad, papel social de la mujer y la aviación como icono de vanguardia.</p>
+            <button class="btn primary" data-go="contexto">Entrar a Contexto</button>
+          </article>
+
+          <article class="card">
+            <h3>Aportación histórica</h3>
+            <p>Impacto en la aeronáutica, en la sociedad y en la cultura: por qué su figura abrió camino a otras mujeres.</p>
+            <button class="btn primary" data-go="impacto">Entrar a Aportación</button>
+          </article>
+        </div>
+      </div>
+
+      <section class="section" style="margin-top:16px;">
+        <h2><span class="bar"></span> Mini-juego: Ayuda a Maria Bernaldo a pilotar.</h2>
+        <p class="subtitle" style="margin-top:6px;">
+          Controles: <strong>W / ↑</strong> subir, <strong>S / ↓</strong> bajar, o <strong>Espacio</strong> para impulso.
+          Esquiva los obstáculos. Si chocas, pierdes vida.
+        </p>
+
+        <div class="game-wrap">
+          <div class="hud">
+            <div class="hud-title">VIDA</div>
+            <div class="hp-outer">
+              <div class="hp-inner" id="hpFill"></div>
+            </div>
+            <div class="hud-small">
+              <div><span id="scoreTxt">Puntos: 0</span></div>
+              <div><span id="bestTxt">Récord: 0</span></div>
+            </div>
+          </div>
+
+          <canvas id="game" width="980" height="360" aria-label="Juego de avioneta"></canvas>
+
+          <div class="game-actions">
+            <button class="btn primary" id="btnStart">Jugar</button>
+            <button class="btn" id="btnRestart">Reiniciar</button>
+          </div>
+        </div>
+      </section>
+
+      <footer>
+        <strong>Consejo rápido</strong>: pon <em>m1.jpg, m2.jpg, m3.jpg</em> en la misma carpeta que este HTML para que se vean las fotos.
+      </footer>
+    </section>
+
+    <!-- BIO -->
+    <section class="page" id="page-bio">
+      <div class="section">
+        <h2><span class="bar"></span> Biografía</h2>
+
+        <p><strong>María de la Salud Bernaldo de Quirós y Bustillo</strong> nació el 26 de marzo de 1898 en Madrid, en el seno de una familia aristocrática. Su padre era Rafael Bernaldo de Quirós y Mier, marqués de los Altares, y su madre Consolación Bustillo y Mendoza. Su familia tenía fuertes vínculos con Asturias y Ciudad Rodrigo.</p>
+
+        <p>Creció en un ambiente privilegiado propio de la alta sociedad española de comienzos del siglo XX. Recibió una educación cuidada, con formación cultural e idiomas, pero como la mayoría de mujeres de su época, su futuro estaba orientado al matrimonio y la vida familiar.</p>
+
+        <p>En 1917, con 19 años, se casó con su primo Ramón Bernaldo de Quirós y Argüelles, III marqués de Argüelles. Tuvieron dos hijos, pero ambos murieron siendo muy pequeños. Poco después, su marido falleció víctima de la gripe española (1918–1920).</p>
+
+        <p>En 1922 volvió a casarse con José Manuel Sánchez-Arjona y Velasco, político que llegó a ser alcalde de Ciudad Rodrigo. Durante esta etapa participó activamente en la vida social y benéfica de la ciudad.</p>
+
+        <p>En 1928, tras ver un aterrizaje forzoso de varios aviones, decidió aprender a volar. Ingresó en el Real Aeroclub de España (Getafe) y se formó con José Rodríguez Díaz de Lecea. El 7 de septiembre de 1928 realizó su primer vuelo en solitario en un De Havilland DH.60 Moth.</p>
+
+        <p>El 24 de noviembre de 1928 obtuvo oficialmente la licencia de piloto reconocida por la Federación Aeronáutica Internacional, convirtiéndose en la primera mujer española con título oficial. Recorrió distintas ciudades realizando exhibiciones y vuelos de demostración.</p>
+
+        <p>Su trayectoria estuvo marcada por la discriminación: hubo reticencias a admitirla plenamente en el Aero Club y se rechazaron reconocimientos por ser mujer. Tras la Ley del Divorcio de 1932, fue de las primeras mujeres en acogerse legalmente. Al inicio de la Guerra Civil realizó algunos vuelos, pero más tarde abandonó la aviación activa. Falleció en Madrid el 26 de septiembre de 1983.</p>
+
+        <div class="gallery">
+          <figure>
+            <img src="m1.jpg" alt="María Bernaldo de Quirós junto a una avioneta" />
+            <figcaption>María Bernaldo de Quirós junto a una avioneta.</figcaption>
+          </figure>
+          <figure>
+            <img src="m2.jpg" alt="María Bernaldo de Quirós en la cabina de un biplano" />
+            <figcaption>En cabina: presencia femenina en un espacio técnico.</figcaption>
+          </figure>
+          <figure>
+            <img src="m3.jpg" alt="María Bernaldo de Quirós con uniforme de vuelo junto a un avión" />
+            <figcaption>Estética funcional y vanguardista del piloto.</figcaption>
+          </figure>
+        </div>
+
+        <div class="backrow">
+          <button class="btn" data-go="home">← Volver al inicio</button>
+          <button class="btn primary" data-go="contexto">Siguiente: Contexto →</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTEXTO -->
+    <section class="page" id="page-contexto">
+      <div class="section">
+        <h2><span class="bar"></span> Contexto histórico (España en la era de María)</h2>
+
+        <p>
+          Para comprender el fenómeno de María Bernaldo de Quirós, es obligatorio realizar una inmersión en la España de los años veinte:
+          un contexto donde la tecnología, la política militarista y la ebullición social colisionaron. Su época está marcada por la Dictadura
+          de Miguel Primo de Rivera (1923–1930) y el auge de los “felices años veinte”.
+        </p>
+
+        <p>
+          En lo político, el régimen impulsó la aviación como símbolo de prestigio nacional, promoviendo gestas y modernizando infraestructuras.
+          Ese desarrollo facilitó la formación de pilotos civiles en aeródromos clave como Getafe, aunque la aviación siguió siendo un territorio
+          socialmente masculinizado.
+        </p>
+
+        <p>
+          En lo social, la España de los años veinte fue un choque entre conservadurismo y modernidad europea. Aparece la “mujer moderna”,
+          más visible en la vida cultural y pública, pero con un marco legal y moral restrictivo. Las mujeres seguían bajo tutela en muchos ámbitos,
+          y romper esos límites implicaba enfrentarse a prejuicios.
+        </p>
+
+        <p>
+          La aviación civil era además un lujo asociado a élites: volar significaba riesgo, técnica y estatus. En biplanos de lona y madera,
+          sin navegación moderna, la figura del piloto exigía conocer la máquina y soportar condiciones duras. Que una mujer destacara ahí
+          tenía un impacto simbólico enorme.
+        </p>
+
+        <p>
+          1928 fue una “bisagra”: el final del impulso de una España monárquica y señorial que pronto daría paso a la Segunda República (1931),
+          con debates más intensos sobre derechos, ciudadanía y modernización.
+        </p>
+
+        <div class="backrow">
+          <button class="btn" data-go="home">← Volver al inicio</button>
+          <button class="btn" data-go="bio">← Anterior: Biografía</button>
+          <button class="btn primary" data-go="impacto">Siguiente: Aportación →</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- IMPACTO -->
+    <section class="page" id="page-impacto">
+      <div class="section">
+        <h2><span class="bar"></span> Aportación histórica</h2>
+
+        <p>
+          La figura de María Bernaldo de Quirós no es un mero dato biográfico: es un fenómeno social que transformó la percepción de la mujer,
+          la técnica y la libertad civil en la España de finales de los años 20.
+        </p>
+
+        <p>
+          <strong>1) Aportación histórica (aeronáutica):</strong> representa el paso de la aviación como coto militar hacia un espacio de realización civil y femenina,
+          validando la presencia de mujeres en un terreno técnico y regulado.
+        </p>
+
+        <p>
+          <strong>2) Aportación social:</strong> su carrera se enfrentó a discriminación de género, y aun así mantuvo su actividad pública. Su decisión de divorciarse
+          tras la Ley del Divorcio de 1932 fue también una afirmación de autonomía personal.
+        </p>
+
+        <p>
+          <strong>3) Aportación cultural:</strong> su imagen como piloto —mono de vuelo, casco y estética funcional— se convirtió en icono de modernidad y vanguardia.
+          Sus exhibiciones acercaron la tecnología a la población y dejaron una prueba visual de que el futuro no tenía género.
+        </p>
+
+        <p style="color: rgba(245,247,255,.75)">
+          Conclusión: su legado se mide en el espacio que abrió para otras mujeres en la técnica, la vida pública y la autonomía.
+        </p>
+
+        <div class="backrow">
+          <button class="btn" data-go="home">← Volver al inicio</button>
+          <button class="btn" data-go="contexto">← Anterior: Contexto</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    // ========= Router (cambio de "pantallas") =========
+    const pages = {
+      home: document.getElementById('page-home'),
+      bio: document.getElementById('page-bio'),
+      contexto: document.getElementById('page-contexto'),
+      impacto: document.getElementById('page-impacto'),
+    };
+
+    function showPage(key){
+      Object.values(pages).forEach(p => p.classList.remove('active'));
+      pages[key].classList.add('active');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      if (key !== 'home') stopGame();
+    }
+
+    document.querySelectorAll('[data-go]').forEach(el => {
+      el.addEventListener('click', () => showPage(el.dataset.go));
+    });
+
+    // ========= Mini-juego =========
+    const canvas = document.getElementById('game');
+    const ctx = canvas.getContext('2d');
+
+    const hpFill = document.getElementById('hpFill');
+    const scoreTxt = document.getElementById('scoreTxt');
+    const bestTxt = document.getElementById('bestTxt');
+    const btnStart = document.getElementById('btnStart');
+    const btnRestart = document.getElementById('btnRestart');
+
+    let running = false;
+    let rafId = null;
+
+    const BEST_KEY = "maria_bernaldo_bestscore_v1";
+    let best = Number(localStorage.getItem(BEST_KEY) || 0);
+
+    const planeImg = new Image();
+    planeImg.src = "avion_sin_fondo.png";
+
+    const state = {
+      t: 0,
+      score: 0,
+      hp: 100,
+      invuln: 0,
+      speed: 3.6,
+      spawnTimer: 0,
+      obstacles: [],
+      keys: { up:false, down:false, boost:false }
+    };
+
+    const plane = {
+      x: 160,
+      y: canvas.height/2,
+      vy: 0,
+      r: 18
+    };
+
+    function updateHUD(){
+      hpFill.style.width = Math.max(0, state.hp) + "%";
+      scoreTxt.textContent = "Puntos: " + Math.floor(state.score);
+      bestTxt.textContent = "Récord: " + Math.floor(best);
+    }
+
+    function resetGame(){
+      state.t = 0;
+      state.score = 0;
+      state.hp = 100;
+      state.invuln = 0;
+      state.speed = 3.6;
+      state.spawnTimer = 0;
+      state.obstacles = [];
+      plane.y = canvas.height/2;
+      plane.vy = 0;
+      updateHUD();
+      draw();
+    }
+
+    function startGame(){
+      if (running) return;
+      running = true;
+      loop();
+    }
+
+    function stopGame(){
+      running = false;
+      if (rafId) cancelAnimationFrame(rafId);
+      rafId = null;
+    }
+
+    window.addEventListener('keydown', (e) => {
+      const k = e.key.toLowerCase();
+      if (k === 'w' || e.key === 'ArrowUp') state.keys.up = true;
+      if (k === 's' || e.key === 'ArrowDown') state.keys.down = true;
+      if (e.key === ' ') state.keys.boost = true;
+    });
+    window.addEventListener('keyup', (e) => {
+      const k = e.key.toLowerCase();
+      if (k === 'w' || e.key === 'ArrowUp') state.keys.up = false;
+      if (k === 's' || e.key === 'ArrowDown') state.keys.down = false;
+      if (e.key === ' ') state.keys.boost = false;
+    });
+
+    btnStart.addEventListener('click', () => startGame());
+    btnRestart.addEventListener('click', () => { resetGame(); startGame(); });
+
+    function spawnObstacle(){
+      const gap = 120;
+      const margin = 30;
+      const center = margin + Math.random() * (canvas.height - margin*2);
+      const topH = Math.max(20, center - gap/2);
+      const botY = center + gap/2;
+      const botH = Math.max(20, canvas.height - botY);
+
+      state.obstacles.push({
+        x: canvas.width + 40,
+        w: 28 + Math.random()*14,
+        topH,
+        botY,
+        botH,
+        hit: false
+      });
+    }
+
+    function circleRectCollide(cx, cy, cr, rx, ry, rw, rh){
+      const nx = Math.max(rx, Math.min(cx, rx + rw));
+      const ny = Math.max(ry, Math.min(cy, ry + rh));
+      const dx = cx - nx;
+      const dy = cy - ny;
+      return (dx*dx + dy*dy) <= cr*cr;
+    }
+
+    function drawBackground(){
+      ctx.save();
+      ctx.globalAlpha = 0.25;
+      ctx.strokeStyle = "rgba(177,0,255,.35)";
+      ctx.lineWidth = 2;
+      for (let i=0;i<7;i++){
+        const y = (i+1) * (canvas.height/8);
+        const offset = (state.t*1.5) % 120;
+        ctx.beginPath();
+        ctx.moveTo(canvas.width - offset, y);
+        ctx.lineTo(canvas.width - offset - 80, y);
+        ctx.stroke();
+      }
+      ctx.restore();
+    }
+
+    function drawObstacles(){
+      for (const ob of state.obstacles){
+        ctx.save();
+        ctx.shadowBlur = 18;
+        ctx.shadowColor = "rgba(255,77,255,.25)";
+        ctx.fillStyle = "rgba(245,247,255,.18)";
+        ctx.strokeStyle = "rgba(177,0,255,.55)";
+        ctx.lineWidth = 2;
+
+        ctx.fillRect(ob.x, 0, ob.w, ob.topH);
+        ctx.strokeRect(ob.x, 0, ob.w, ob.topH);
+
+        ctx.fillRect(ob.x, ob.botY, ob.w, ob.botH);
+        ctx.strokeRect(ob.x, ob.botY, ob.w, ob.botH);
+
+        ctx.restore();
+      }
+    }
+
+    function drawPlaneSprite(){
+      const blink = state.invuln > 0 && (state.t % 6 < 3);
+
+      ctx.save();
+      ctx.translate(plane.x, plane.y);
+
+      ctx.shadowBlur = 18;
+      ctx.shadowColor = "rgba(177,0,255,.40)";
+      ctx.globalAlpha = blink ? 0.55 : 1;
+
+      if (!planeImg.complete){
+        ctx.fillStyle = "rgba(245,247,255,.85)";
+        ctx.beginPath();
+        ctx.arc(0,0,16,0,Math.PI*2);
+        ctx.fill();
+        ctx.restore();
+        return;
+      }
+
+      const w = 92;
+      const h = 54;
+      ctx.drawImage(planeImg, -w/2, -h/2, w, h);
+
+      ctx.restore();
+    }
+
+    function drawGameOver(){
+      ctx.save();
+      ctx.fillStyle = "rgba(6,10,22,.65)";
+      ctx.fillRect(0,0,canvas.width,canvas.height);
+
+      ctx.fillStyle = "rgba(245,247,255,.95)";
+      ctx.font = "700 34px system-ui, -apple-system, Segoe UI, Roboto, Arial";
+      ctx.fillText("GAME OVER", 40, canvas.height/2 - 10);
+
+      ctx.fillStyle = "rgba(245,247,255,.80)";
+      ctx.font = "14px system-ui, -apple-system, Segoe UI, Roboto, Arial";
+      ctx.fillText("Pulsa Reiniciar para volver a jugar", 40, canvas.height/2 + 22);
+      ctx.restore();
+    }
+
+    function update(){
+      state.t++;
+      state.speed = Math.min(7.2, state.speed + 0.0008);
+
+      const accel = 0.55;
+      const maxVy = 7.5;
+
+      if (state.keys.up) plane.vy -= accel;
+      if (state.keys.down) plane.vy += accel;
+      if (state.keys.boost) plane.vy -= 0.9;
+
+      plane.vy += 0.18;
+      plane.vy *= 0.92;
+      plane.vy = Math.max(-maxVy, Math.min(maxVy, plane.vy));
+      plane.y += plane.vy;
+
+      plane.y = Math.max(20, Math.min(canvas.height - 20, plane.y));
+
+      state.spawnTimer -= 1;
+      if (state.spawnTimer <= 0){
+        spawnObstacle();
+        const base = 95;
+        const min = 52;
+        state.spawnTimer = Math.max(min, base - Math.floor(state.t/220));
+      }
+
+      for (const ob of state.obstacles){
+        ob.x -= state.speed;
+      }
+      state.obstacles = state.obstacles.filter(ob => ob.x + ob.w > -60);
+
+      if (state.invuln > 0) state.invuln--;
+
+      if (state.invuln === 0){
+        for (const ob of state.obstacles){
+          const hitTop = circleRectCollide(plane.x, plane.y, plane.r, ob.x, 0, ob.w, ob.topH);
+          const hitBot = circleRectCollide(plane.x, plane.y, plane.r, ob.x, ob.botY, ob.w, ob.botH);
+
+          if ((hitTop || hitBot) && !ob.hit){
+            ob.hit = true;
+            state.hp -= 12;
+            state.invuln = 28;
+            break;
+          }
+        }
+      }
+
+      state.score += 0.20 + state.speed*0.02;
+
+      if (state.score > best){
+        best = state.score;
+        localStorage.setItem(BEST_KEY, String(Math.floor(best)));
+      }
+
+      updateHUD();
+
+      if (state.hp <= 0){
+        state.hp = 0;
+        updateHUD();
+        stopGame();
+        draw();
+        drawGameOver();
+        return;
+      }
+    }
+
+    function draw(){
+      ctx.clearRect(0,0,canvas.width,canvas.height);
+      drawBackground();
+      drawObstacles();
+      drawPlaneSprite();
+    }
+
+    function loop(){
+      if (!running) return;
+      update();
+      draw();
+      rafId = requestAnimationFrame(loop);
+    }
+
+    updateHUD();
+    resetGame();
+  </script>
+</body>
+</html>
